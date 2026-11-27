@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>岳君兰今天画稿了吗 🎨</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap');
+    :root {
+      --bg-cream: #FFF6F9;
+      --pink-soft: #FFE4EE;
+      --pink-main: #FF8FAB;
+      --pink-deep: #FB6F92;
+      --plum-text: #5A3548;
+      --plum-muted: #9D7A8B;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #FFE8F1 0%, #FFF6F9 45%, #FFFDF9 100%);
+      color: var(--plum-text);
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: 92px;
+    }
+    .cute-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #FFE0EC;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px -8px rgba(251, 111, 146, 0.14);
+    }
+    .cute-btn {
+      background: linear-gradient(135deg, #FF8FAB 0%, #FB6F92 100%);
+      color: white;
+      border-radius: 18px;
+      font-weight: 800;
+      box-shadow: 0 6px 16px -4px rgba(251, 111, 146, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .cute-btn:active { transform: scale(0.97); }
+    .cute-btn:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+    .mood-pill {
+      border: 2px solid #FFE0EC;
+      background: #FFF9FB;
+      border-radius: 18px;
+      transition: all 0.18s ease;
+    }
+    .mood-pill.active {
+      border-color: #FB6F92;
+      background: #FFE5EF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px -4px rgba(251, 111, 146, 0.25);
+    }
+    .tab-btn.active {
+      color: #FB6F92;
+      background: #FFE8F0;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-mascot { animation: floatSlow 3.2s ease-in-out infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FB6F92" />
+</head>
+<body>
+  <!-- 顶部状态栏 -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#FFF6F9]/85 border-b border-[#FFE0EC]">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-[#FFE4EE] border-2 border-[#FFC2D6] flex items-center justify-center shrink-0 float-mascot">
+          <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none">
+            <circle cx="20" cy="22" r="12" fill="#FFF" stroke="#FB6F92" stroke-width="2.2"/>
+            <ellipse cx="14" cy="10" rx="3.2" ry="6.5" transform="rotate(-12 14 10)" fill="#FFF" stroke="#FB6F92" stroke-width="2.2"/>
+            <ellipse cx="26" cy="10" rx="3.2" ry="6.5" transform="rotate(12 26 10)" fill="#FFF" stroke="#FB6F92" stroke-width="2.2"/>
+            <circle cx="15.5" cy="21" r="1.5" fill="#5A3548"/>
+            <circle cx="24.5" cy="21" r="1.5" fill="#5A3548"/>
+            <circle cx="13" cy="24" r="2" fill="#FFB3C6"/>
+            <circle cx="27" cy="24" r="2" fill="#FFB3C6"/>
+            <path d="M18 24.5Q20 26.5 22 24.5" stroke="#FB6F92" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base font-black tracking-tight text-[#5A3548] truncate">岳君兰今天画稿了吗</h1>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="cloudStatusText" class="text-[#9D7A8B] font-bold truncate">正在连接云端画室...</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnRefresh" title="同步最新数据" class="p-2 rounded-xl bg-white border border-[#FFE0EC] text-[#FB6F92] hover:bg-[#FFF0F5] active:scale-95 transition">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
+        <button id="btnDiagnostics" title="云端诊断与设置" class="p-2 rounded-xl bg-white border border-[#FFE0EC] text-[#5A3548] hover:bg-[#FFF0F5] active:scale-95 transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+    <!-- 连接异常 / 离线提示横幅 -->
+    <div id="bannerAlert" class="hidden rounded-2xl p-3.5 border-2 border-amber-200 bg-amber-50/95 text-amber-900 text-xs space-y-1.5">
+      <div class="flex items-start justify-between gap-2">
+        <div class="font-extrabold flex items-center gap-1.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+          <span id="bannerTitle">云端连接提示</span>
+        </div>
+        <button id="btnCloseBanner" class="text-amber-600 font-bold px-1">✕</button>
+      </div>
+      <p id="bannerMessage" class="leading-relaxed opacity-90"></p>
+    </div>
+
+    <!-- 未登录/选择成员引导卡片 -->
+    <section id="authSection" class="hidden cute-card p-5 space-y-4">
+      <div class="text-center space-y-1">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE8F0] text-[#FB6F92] text-xs font-extrabold">
+          <span>🎀 小组 ID：yuejunlan-art-club</span>
+        </div>
+        <h2 class="text-lg font-black text-[#5A3548]">欢迎来到画稿打卡小窝</h2>
+        <p class="text-xs text-[#9D7A8B]">请选择你的成员身份，或创建新画手档案（仅自己可修改资料）</p>
+      </div>
+
+      <!-- 模式切换 -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FFF0F5]">
+        <button id="authTabSelect" class="py-2 rounded-xl text-xs font-extrabold bg-white text-[#FB6F92] shadow-sm">认领已有成员</button>
+        <button id="authTabCreate" class="py-2 rounded-xl text-xs font-extrabold text-[#9D7A8B]">新成员加入</button>
+      </div>
+
+      <!-- 认领已有成员 -->
+      <div id="authSelectPanel" class="space-y-3">
+        <div id="memberPickList" class="grid grid-cols-2 gap-2.5 max-h-56 overflow-y-auto pr-1"></div>
+        <div id="claimPinBox" class="hidden space-y-2.5 pt-2 border-t border-[#FFE0EC]">
+          <label class="block text-xs font-extrabold text-[#5A3548]">
+            请输入「<span id="claimMemberName" class="text-[#FB6F92]"></span>」的 4 位个人暗号（首次认领将直接绑定）
+          </label>
+          <div class="flex gap-2">
+            <input id="claimPinInput" type="password" maxlength="8" placeholder="例如 1234" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-[#FFE0EC] bg-[#FFF9FB] text-sm font-bold focus:outline-none focus:border-[#FB6F92]" />
+            <button id="btnConfirmClaim" class="cute-btn px-4 py-2.5 text-sm">确认进入</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 新成员加入 -->
+      <div id="authCreatePanel" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold mb-1 text-[#5A3548]">小组暗号（防路人误入）</label>
+          <input id="regGroupCode" type="text" value="yuejunlan-art-club" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFE0EC] bg-[#FFF9FB] text-sm font-bold focus:outline-none focus:border-[#FB6F92]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-extrabold mb-1 text-[#5A3548]">你的昵称 *</label>
+            <input id="regNickname" type="text" maxlength="16" placeholder="比如：小兰" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFE0EC] bg-[#FFF9FB] text-sm font-bold focus:outline-none focus:border-[#FB6F92]" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold mb-1 text-[#5A3548]">个人 4 位密码 *</label>
+            <input id="regPin" type="password" maxlength="8" placeholder="防误改资料" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFE0EC] bg-[#FFF9FB] text-sm font-bold focus:outline-none focus:border-[#FB6F92]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold mb-1.5 text-[#5A3548]">挑一个可爱头像</label>
+          <div id="regAvatarPicker" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+        </div>
+        <button id="btnCreateMember" class="w-full cute-btn py-3 text-sm">✨ 创建档案并加入画室</button>
+      </div>
+    </section>
+
+    <!-- 已登录主界面 -->
+    <div id="mainApp" class="hidden space-y-4">
+      <!-- 视图 1：今日打卡 -->
+      <section id="viewCheckin" class="space-y-4">
+        <!-- 个人欢迎卡片 -->
+        <div class="cute-card p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="myAvatarImg" src="" alt="avatar" class="w-12 h-12 rounded-2xl object-cover border-2 border-[#FFC2D6] bg-[#FFF0F5] shrink-0" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="myNickname" class="font-black text-base text-[#5A3548] truncate"></span>
+                <span class="px-2 py-0.5 rounded-full bg-[#FFE4EE] text-[#FB6F92] text-[11px] font-extrabold shrink-0">累计 <span id="myTotalCount">0</span> 天</span>
+              </div>
+              <p id="todayDateLabel" class="text-xs text-[#9D7A8B] font-bold mt-0.5"></p>
+            </div>
+          </div>
+          <button id="btnGoProfile" class="px-3 py-1.5 rounded-xl bg-[#FFF0F5] text-[#FB6F92] text-xs font-extrabold border border-[#FFC2D6] shrink-0">改资料</button>
+        </div>
+
+        <!-- 打卡表单 / 今日已完成状态 -->
+        <div id="checkinCard" class="cute-card p-5 space-y-4">
+          <div id="checkinFormArea" class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-black text-[#5A3548]">🎨 今日画稿打卡</h2>
+              <span class="text-[11px] font-extrabold text-[#FB6F92] bg-[#FFE8F0] px-2.5 py-1 rounded-full">每人每天限 1 次</span>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-[#9D7A8B] mb-2">今天画稿的心情怎么样？</label>
+              <div id="moodGrid" class="grid grid-cols-5 gap-1.5">
+                <button type="button" data-mood="开心" class="mood-pill active py-2 px-1 flex flex-col items-center gap-1">
+                  <span class="text-xl">🥳</span>
+                  <span class="text-[11px] font-extrabold">开心</span>
+                </button>
+                <button type="button" data-mood="还不错" class="mood-pill py-2 px-1 flex flex-col items-center gap-1">
+                  <span class="text-xl">🌸</span>
+                  <span class="text-[11px] font-extrabold">还不错</span>
+                </button>
+                <button type="button" data-mood="忙晕了" class="mood-pill py-2 px-1 flex flex-col items-center gap-1">
+                  <span class="text-xl">😵‍💫</span>
+                  <span class="text-[11px] font-extrabold">忙晕了</span>
+                </button>
+                <button type="button" data-mood="低气压" class="mood-pill py-2 px-1 flex flex-col items-center gap-1">
+                  <span class="text-xl">🌧️</span>
+                  <span class="text-[11px] font-extrabold">低气压</span>
+                </button>
+                <button type="button" data-mood="需要抱抱" class="mood-pill py-2 px-1 flex flex-col items-center gap-1">
+                  <span class="text-xl">🫂</span>
+                  <span class="text-[11px] font-extrabold">求抱抱</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold text-[#9D7A8B] mb-1.5">今日画稿进度 / 碎碎念</label>
+              <textarea id="checkinNote" rows="3" maxlength="200" placeholder="比如：勾完线稿啦！或者：今天摸鱼了但还是来报个到~" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#FFE0EC] bg-[#FFF9FB] text-sm font-medium focus:outline-none focus:border-[#FB6F92] resize-none"></textarea>
+            </div>
+
+            <button id="btnSubmitCheckin" class="w-full cute-btn py-3.5 text-sm flex items-center justify-center gap-2">
+              <span>✨ 立即打卡记录</span>
+            </button>
+          </div>
+
+          <!-- 今日已打卡展示 -->
+          <div id="checkinDoneArea" class="hidden text-center py-2 space-y-2.5">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#FFE4EE] text-3xl">🎉</div>
+            <h3 class="text-base font-black text-[#5A3548]">今天已经成功打卡啦！</h3>
+            <p class="text-xs text-[#9D7A8B] font-bold">
+              打卡时间：<span id="doneTimeText" class="text-[#FB6F92]"></span> · 心情：<span id="doneMoodText"></span>
+            </p>
+            <div id="doneNoteBox" class="bg-[#FFF6F9] border border-[#FFE0EC] rounded-2xl px-4 py-2.5 text-xs text-[#5A3548] font-medium inline-block max-w-full"></div>
+          </div>
+        </div>
+
+        <!-- 今日画室成员动态 -->
+        <div class="cute-card p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-[#5A3548]">🍓 今日画室动态</h2>
+            <span id="todayCountBadge" class="text-xs font-extrabold text-[#FB6F92] bg-[#FFE8F0] px-2.5 py-1 rounded-full">0 人已打卡</span>
+          </div>
+          <div id="todayFeedList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 视图 2：累计排行榜 -->
+      <section id="viewRank" class="hidden space-y-4">
+        <div class="cute-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-black text-[#5A3548]">🏆 累计打卡排行榜</h2>
+              <p class="text-xs text-[#9D7A8B] font-bold mt-0.5">按所有成员累计打卡总次数自动排序</p>
+            </div>
+            <span id="rankMemberCount" class="text-xs font-extrabold text-[#FB6F92] bg-[#FFE8F0] px-2.5 py-1 rounded-full">0 位画手</span>
+          </div>
+          <div id="leaderboardList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 视图 3：个人资料 -->
+      <section id="viewProfile" class="hidden space-y-4">
+        <div class="cute-card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-[#5A3548]">🌷 我的画手名片</h2>
+            <button id="btnSwitchAccount" class="text-xs font-extrabold text-[#9D7A8B] underline">切换成员</button>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 py-2">
+            <div class="relative">
+              <img id="editAvatarPreview" src="" alt="preview" class="w-24 h-24 rounded-3xl object-cover border-4 border-[#FFC2D6] bg-[#FFF0F5] shadow-md" />
+              <label for="avatarFileInput" class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-[#FB6F92] text-white flex items-center justify-center shadow cursor-pointer border-2 border-white">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+              </label>
+              <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+            <p class="text-[11px] text-[#9D7A8B] font-bold">点击右下角相机上传自定义头像，或下方选萌系头像</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-[#5A3548] mb-1.5">快速选择可爱头像</label>
+            <div id="editAvatarPicker" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-extrabold text-[#5A3548] mb-1">修改昵称 / ID</label>
+            <input id="editNicknameInput" type="text" maxlength="16" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#FFE0EC] bg-[#FFF9FB] text-sm font-bold focus:outline-none focus:border-[#FB6F92]" />
+          </div>
+
+          <button id="btnSaveProfile" class="w-full cute-btn py-3 text-sm">💾 保存资料并同步到所有设备</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 底部导航栏 -->
+  <nav id="bottomNav" class="hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#FFE0EC]">
+    <div class="max-w-lg mx-auto px-4 py-2 grid grid-cols-3 gap-2">
+      <button data-tab="checkin" class="tab-btn active py-2 rounded-2xl flex flex-col items-center gap-0.5 text-xs font-extrabold text-[#9D7A8B]">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span>今日打卡</span>
+      </button>
+      <button data-tab="rank" class="tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 text-xs font-extrabold text-[#9D7A8B]">
+        <i data-lucide="trophy" class="w-5 h-5"></i>
+        <span>排行榜</span>
+      </button>
+      <button data-tab="profile" class="tab-btn py-2 rounded-2xl flex flex-col items-center gap-0.5 text-xs font-extrabold text-[#9D7A8B]">
+        <i data-lucide="user-heart" class="w-5 h-5"></i>
+        <span>我的资料</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 云端诊断与帮助弹窗 -->
+  <div id="diagModal" class="hidden fixed inset-0 z-50 bg-black/35 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cute-card w-full max-w-md p-5 space-y-3.5 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-[#5A3548]">🔧 云端连接诊断</h3>
+        <button id="btnCloseDiag" class="text-[#9D7A8B] font-black text-lg">✕</button>
+      </div>
+      <div class="text-xs space-y-2 bg-[#FFF6F9] p-3.5 rounded-2xl border border-[#FFE0EC]">
+        <p><span class="font-extrabold">Supabase URL：</span><span class="break-all text-[#9D7A8B]">https://foubupwyjxvhcqlptcdl.supabase.co</span></p>
+        <p><span class="font-extrabold">小组 ID：</span><span class="text-[#FB6F92] font-bold">yuejunlan-art-club</span></p>
+        <p><span class="font-extrabold">连接状态：</span><span id="diagStatusText" class="font-bold">未检测</span></p>
+        <p><span class="font-extrabold">profiles 表：</span><span id="diagProfilesText" class="font-bold">-</span></p>
+        <p><span class="font-extrabold">checkins 表：</span><span id="diagCheckinsText" class="font-bold">-</span></p>
+      </div>
+      <div class="text-xs text-[#9D7A8B] leading-relaxed space-y-1">
+        <p class="font-extrabold text-[#5A3548]">💡 如果提示连接失败或 Unhealthy：</p>
+        <p>1. 登录 Supabase 控制台查看项目是否处于 <b>Paused</b>（休眠）状态，点击 Restore 即可恢复。</p>
+        <p>2. 确认 <code class="bg-[#FFE8F0] px-1 rounded">profiles</code> 和 <code class="bg-[#FFE8F0] px-1 rounded">checkins</code> 表的 RLS 策略允许匿名读取与写入。</p>
+      </div>
+      <div class="flex gap-2">
+        <button id="btnRunDiag" class="flex-1 cute-btn py-2.5 text-xs">重新检测云端</button>
+        <button id="btnEnableDemo" class="flex-1 py-2.5 rounded-2xl border-2 border-[#FFE0EC] text-xs font-extrabold text-[#5A3548] bg-white">开启离线演示</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#5A3548] text-white text-xs font-extrabold shadow-lg transition-opacity"></div>
+
+  <script>
+    // ================= 1. 云端配置（仅使用公开 Publishable Key） =================
+    const SUPABASE_URL = 'https://foubupwyjxvhcqlptcdl.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_r2SIDfXxdcLsbR9nXSmOOg_OzlA-QQG';
+    const GROUP_ID = 'yuejunlan-art-club';
+
+    const PRESET_AVATARS = [
+      'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#FFE4EE"/><text x="50" y="64" font-size="52" text-anchor="middle">🐰</text></svg>'),
+      'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#FFF0D6"/><text x="50" y="64" font-size="52" text-anchor="middle">🐱</text></svg>'),
+      'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#E4F4FF"/><text x="50" y="64" font-size="52" text-anchor="middle">🐻</text></svg>'),
+      'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#E9FFE4"/><text x="50" y="64" font-size="52" text-anchor="middle">🐸</text></svg>'),
+      'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#F3E8FF"/><text x="50" y="64" font-size="52" text-anchor="middle">🦊</text></svg>'),
+      'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#FFE8D6"/><text x="50" y="64" font-size="52" text-anchor="middle">🎨</text></svg>')
+    ];
+
+    const MOOD_EMOJI = { '开心': '🥳', '还不错': '🌸', '忙晕了': '😵‍💫', '低气压': '🌧️', '需要抱抱': '🫂' };
+
+    let sb = null;
+    try {
+      if (window.supabase && window.supabase.createClient) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (e) { console.warn('Supabase init error:', e); }
+
+    const state = {
+      demoMode: false,
+      connected: false,
+      profiles: [],
+      checkins: [],
+      currentMemberId: null,
+      selectedClaimId: null,
+      selectedMood: '开心',
+      regAvatar: PRESET_AVATARS[0],
+      editAvatar: PRESET_AVATARS[0],
+      activeTab: 'checkin'
+    };
+
+    // ================= 2. 工具函数 =================
+    function getTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayPretty() {
+      const d = new Date();
+      const weeks = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 · ${weeks[d.getDay()]}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function saveLocal(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+    function loadLocal(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function normalizeProfile(row) {
+      return {
+        id: row.id,
+        nickname: row.name || row.nickname || row.username || '未命名画手',
+        avatar_url: row.avatar || row.avatar_url || PRESET_AVATARS[0],
+        pin: row.pin || row.passcode || '',
+        group_id: row.group_id || GROUP_ID,
+        raw: row
+      };
+    }
+
+    function normalizeCheckin(row) {
+      const created = row.created_at || new Date().toISOString();
+      const dateStr = row.day || row.checkin_date || String(created).slice(0, 10);
+      return {
+        id: row.id,
+        profile_id: row.user_id || row.profile_id || row.member_id,
+        mood: row.mood || '开心',
+        note: row.note || row.content || row.message || '',
+        checkin_date: dateStr,
+        time_text: row.time || '',
+        created_at: created
+      };
+    }
+
+    function getPinMap() {
+      try { return JSON.parse(loadLocal('yjl_pin_map') || '{}'); } catch (e) { return {}; }
+    }
+    function setPinLocal(memberId, pin) {
+      const map = getPinMap();
+      map[memberId] = pin;
+      saveLocal('yjl_pin_map', JSON.stringify(map));
+    }
+
+    // ================= 3. 云端数据读写 =================
+    async function fetchCloudData() {
+      if (state.demoMode) {
+        loadDemoData();
+        setCloudStatus(false, '离线演示模式（未连接云端）', 'amber');
+        renderAll();
+        return;
+      }
+      if (!sb) {
+        setCloudStatus(false, 'SDK 未加载，请检查网络', 'red');
+        return;
+      }
+
+      setCloudStatus(false, '正在同步云端数据...', 'amber');
+      try {
+        const [pRes, cRes] = await Promise.all([
+          sb.from('profiles').select('*').eq('group_id', GROUP_ID),
+          sb.from('checkins').select('*').eq('group_id', GROUP_ID).order('created_at', { ascending: false })
+        ]);
+
+        if (pRes.error) throw new Error('profiles 表读取失败：' + pRes.error.message);
+        if (cRes.error) throw new Error('checkins 表读取失败：' + cRes.error.message);
+
+        state.profiles = (pRes.data || []).map(normalizeProfile);
+        state.checkins = (cRes.data || []).map(normalizeCheckin);
+        state.connected = true;
+
+        setCloudStatus(true, `云端已同步 · ${state.profiles.length} 位成员`, 'green');
+        document.getElementById('bannerAlert').classList.add('hidden');
+        document.getElementById('diagStatusText').textContent = '✅ 连接正常';
+        document.getElementById('diagProfilesText').textContent = `✅ 正常（${state.profiles.length} 条记录）`;
+        document.getElementById('diagCheckinsText').textContent = `✅ 正常（${state.checkins.length} 条记录）`;
+      } catch (err) {
+        state.connected = false;
+        setCloudStatus(false, '云端连接异常', 'red');
+        showBanner('无法连接到 Supabase 云端', `${err.message}。若控制台曾显示 Unhealthy，请检查项目是否已恢复运行，或点击右上角「设置」开启离线演示预览界面。`);
+        document.getElementById('diagStatusText').textContent = '❌ 连接失败：' + err.message;
+      }
+      renderAll();
+    }
+
+    function setCloudStatus(ok, text, color) {
+      const dot = document.getElementById('cloudStatusDot');
+      const txt = document.getElementById('cloudStatusText');
+      dot.className = 'w-2 h-2 rounded-full inline-block ' + (
+        color === 'green' ? 'bg-emerald-400' : color === 'red' ? 'bg-rose-500' : 'bg-amber-400'
+      );
+      txt.textContent = text;
+    }
+
+    function showBanner(title, msg) {
+      document.getElementById('bannerTitle').textContent = title;
+      document.getElementById('bannerMessage').textContent = msg;
+      document.getElementById('bannerAlert').classList.remove('hidden');
+    }
+
+    function loadDemoData() {
+      const today = getTodayStr();
+      if (!state.profiles.length) {
+        state.profiles = [
+          { id: 'demo-1', nickname: '岳君兰', avatar_url: PRESET_AVATARS[0], pin: '1234' },
+          { id: 'demo-2', nickname: '草莓酱', avatar_url: PRESET_AVATARS[1], pin: '1234' },
+          { id: 'demo-3', nickname: '团子画手', avatar_url: PRESET_AVATARS[2], pin: '1234' }
+        ];
+        state.checkins = [
+          { id: 'c1', profile_id: 'demo-1', mood: '开心', note: '今天画完了封面线稿，超开心！', checkin_date: today, created_at: new Date().toISOString() },
+          { id: 'c2', profile_id: 'demo-2', mood: '还不错', note: '上色进度 60%，冲鸭', checkin_date: today, created_at: new Date(Date.now() - 3600000).toISOString() },
+          { id: 'c3', profile_id: 'demo-1', mood: '还不错', note: '草稿阶段', checkin_date: '2026-11-26', created_at: '2026-11-26T10:00:00Z' }
+        ];
+      }
+    }
+
+    // ================= 4. 界面渲染 =================
+    function renderAll() {
+      const savedId = loadLocal('yjl_member_id');
+      if (savedId && state.profiles.some(p => String(p.id) === String(savedId))) {
+        state.currentMemberId = savedId;
+      } else {
+        state.currentMemberId = null;
+      }
+
+      if (!state.currentMemberId) {
+        document.getElementById('authSection').classList.remove('hidden');
+        document.getElementById('mainApp').classList.add('hidden');
+        document.getElementById('bottomNav').classList.add('hidden');
+        renderAuthPickList();
+      } else {
+        document.getElementById('authSection').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        document.getElementById('bottomNav').classList.remove('hidden');
+        renderMainViews();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderAuthPickList() {
+      const box = document.getElementById('memberPickList');
+      if (!state.profiles.length) {
+        box.innerHTML = `<div class="col-span-2 text-center py-6 text-xs text-[#9D7A8B] font-bold">暂无云端成员，请点击上方「新成员加入」创建第一个画手档案 🌸</div>`;
+        return;
+      }
+      box.innerHTML = state.profiles.map(p => `
+        <button type="button" onclick="selectClaimMember('${String(p.id).replace(/'/g, "\\'")}')" class="p-2.5 rounded-2xl border-2 ${String(state.selectedClaimId) === String(p.id) ? 'border-[#FB6F92] bg-[#FFE8F0]' : 'border-[#FFE0EC] bg-[#FFF9FB]'} flex items-center gap-2.5 text-left transition">
+          <img src="${p.avatar_url}" class="w-9 h-9 rounded-xl object-cover shrink-0 bg-white border border-[#FFC2D6]" />
+          <span class="text-xs font-extrabold text-[#5A3548] truncate">${escapeHtml(p.nickname)}</span>
+        </button>
+      `).join('');
+    }
+
+    window.selectClaimMember = function(id) {
+      state.selectedClaimId = id;
+      const member = state.profiles.find(p => String(p.id) === String(id));
+      if (!member) return;
+      document.getElementById('claimMemberName').textContent = member.nickname;
+      document.getElementById('claimPinBox').classList.remove('hidden');
+      renderAuthPickList();
+    };
+
+    function renderMainViews() {
+      const me = state.profiles.find(p => String(p.id) === String(state.currentMemberId));
+      if (!me) return;
+
+      const today = getTodayStr();
+      const myCheckins = state.checkins.filter(c => String(c.profile_id) === String(me.id));
+      const todayCheckin = myCheckins.find(c => c.checkin_date === today);
+
+      document.getElementById('myAvatarImg').src = me.avatar_url;
+      document.getElementById('myNickname').textContent = me.nickname;
+      document.getElementById('myTotalCount').textContent = myCheckins.length;
+      document.getElementById('todayDateLabel').textContent = getTodayPretty();
+
+      if (todayCheckin) {
+        document.getElementById('checkinFormArea').classList.add('hidden');
+        document.getElementById('checkinDoneArea').classList.remove('hidden');
+        const t = new Date(todayCheckin.created_at);
+        document.getElementById('doneTimeText').textContent = todayCheckin.time_text || (isNaN(t) ? today : t.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }));
+        document.getElementById('doneMoodText').textContent = `${MOOD_EMOJI[todayCheckin.mood] || '🌸'} ${todayCheckin.mood}`;
+        document.getElementById('doneNoteBox').textContent = todayCheckin.note || '今天元气满满地打卡了！';
+      } else {
+        document.getElementById('checkinFormArea').classList.remove('hidden');
+        document.getElementById('checkinDoneArea').classList.add('hidden');
+      }
+
+      // 今日动态
+      const todayList = state.checkins.filter(c => c.checkin_date === today);
+      document.getElementById('todayCountBadge').textContent = `${todayList.length} / ${state.profiles.length} 人已打卡`;
+      const feedBox = document.getElementById('todayFeedList');
+      if (!todayList.length) {
+        feedBox.innerHTML = `<div class="text-center py-6 text-xs text-[#9D7A8B] font-bold">今天还没有人打卡，快来抢沙发吧 ✨</div>`;
+      } else {
+        feedBox.innerHTML = todayList.map(c => {
+          const p = state.profiles.find(x => String(x.id) === String(c.profile_id)) || { nickname: '神秘画手', avatar_url: PRESET_AVATARS[0] };
+          const t = new Date(c.created_at);
+          const timeStr = c.time_text || (isNaN(t) ? '' : t.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }));
+          return `
+            <div class="p-3 rounded-2xl bg-[#FFF9FB] border border-[#FFE0EC] flex items-start gap-3">
+              <img src="${p.avatar_url}" class="w-10 h-10 rounded-xl object-cover border border-[#FFC2D6] shrink-0 bg-white" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-black text-[#5A3548] truncate">${escapeHtml(p.nickname)}</span>
+                  <span class="text-[11px] font-bold text-[#9D7A8B] shrink-0">${timeStr}</span>
+                </div>
+                <div class="mt-1 flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-[#FFE4EE] text-[#FB6F92] text-[10px] font-extrabold">${MOOD_EMOJI[c.mood] || '🌸'} ${escapeHtml(c.mood)}</span>
+                </div>
+                ${c.note ? `<p class="mt-1.5 text-xs text-[#5A3548] leading-relaxed break-words">${escapeHtml(c.note)}</p>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 排行榜
+      const counts = {};
+      state.checkins.forEach(c => { counts[c.profile_id] = (counts[c.profile_id] || 0) + 1; });
+      const ranked = [...state.profiles]
+        .map(p => ({ ...p, total: counts[p.id] || 0 }))
+        .sort((a, b) => b.total - a.total);
+      document.getElementById('rankMemberCount').textContent = `${ranked.length} 位画手`;
+      const rankBox = document.getElementById('leaderboardList');
+      rankBox.innerHTML = ranked.map((p, idx) => {
+        const medal = idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`;
+        const isMe = String(p.id) === String(me.id);
+        return `
+          <div class="p-3 rounded-2xl border-2 ${isMe ? 'border-[#FB6F92] bg-[#FFF0F5]' : 'border-[#FFE0EC] bg-[#FFF9FB]'} flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-7 text-center font-black ${idx < 3 ? 'text-lg' : 'text-xs text-[#9D7A8B]'} shrink-0">${medal}</div>
+              <img src="${p.avatar_url}" class="w-10 h-10 rounded-xl object-cover border border-[#FFC2D6] shrink-0 bg-white" />
+              <div class="min-w-0">
+                <div class="text-sm font-black text-[#5A3548] truncate">${escapeHtml(p.nickname)} ${isMe ? '<span class="text-[10px] text-[#FB6F92]">(我)</span>' : ''}</div>
+              </div>
+            </div>
+            <div class="px-3 py-1 rounded-full bg-white border border-[#FFC2D6] text-xs font-black text-[#FB6F92] shrink-0">
+              ${p.total} 次
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 个人资料编辑表单
+      document.getElementById('editNicknameInput').value = me.nickname;
+      if (!document.getElementById('editAvatarPreview').dataset.dirty) {
+        state.editAvatar = me.avatar_url;
+        document.getElementById('editAvatarPreview').src = me.avatar_url;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    function renderAvatarPickers() {
+      const regBox = document.getElementById('regAvatarPicker');
+      const editBox = document.getElementById('editAvatarPicker');
+      regBox.innerHTML = PRESET_AVATARS.map((url, i) => `
+        <button type="button" onclick="pickRegAvatar(${i})" class="shrink-0 p-1 rounded-2xl border-2 ${state.regAvatar === url ? 'border-[#FB6F92] bg-[#FFE4EE]' : 'border-transparent'}">
+          <img src="${url}" class="w-11 h-11 rounded-xl" />
+        </button>
+      `).join('');
+      editBox.innerHTML = PRESET_AVATARS.map((url, i) => `
+        <button type="button" onclick="pickEditAvatar(${i})" class="shrink-0 p-1 rounded-2xl border-2 ${state.editAvatar === url ? 'border-[#FB6F92] bg-[#FFE4EE]' : 'border-transparent'}">
+          <img src="${url}" class="w-11 h-11 rounded-xl" />
+        </button>
+      `).join('');
+    }
+
+    window.pickRegAvatar = function(i) { state.regAvatar = PRESET_AVATARS[i]; renderAvatarPickers(); };
+    window.pickEditAvatar = function(i) {
+      state.editAvatar = PRESET_AVATARS[i];
+      const prev = document.getElementById('editAvatarPreview');
+      prev.src = state.editAvatar;
+      prev.dataset.dirty = '1';
+      renderAvatarPickers();
+    };
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['checkin', 'rank', 'profile'].forEach(t => {
+        document.getElementById('view' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+    }
+
+    // ================= 5. 交互事件绑定 =================
+    document.getElementById('authTabSelect').addEventListener('click', () => {
+      document.getElementById('authSelectPanel').classList.remove('hidden');
+      document.getElementById('authCreatePanel').classList.add('hidden');
+      document.getElementById('authTabSelect').className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-[#FB6F92] shadow-sm';
+      document.getElementById('authTabCreate').className = 'py-2 rounded-xl text-xs font-extrabold text-[#9D7A8B]';
+    });
+
+    document.getElementById('authTabCreate').addEventListener('click', () => {
+      document.getElementById('authSelectPanel').classList.add('hidden');
+      document.getElementById('authCreatePanel').classList.remove('hidden');
+      document.getElementById('authTabCreate').className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-[#FB6F92] shadow-sm';
+      document.getElementById('authTabSelect').className = 'py-2 rounded-xl text-xs font-extrabold text-[#9D7A8B]';
+    });
+
+    document.getElementById('btnConfirmClaim').addEventListener('click', () => {
+      const pin = document.getElementById('claimPinInput').value.trim();
+      if (!pin) return showToast('请输入 4 位个人暗号');
+      const member = state.profiles.find(p => String(p.id) === String(state.selectedClaimId));
+      if (!member) return;
+      const localPins = getPinMap();
+      const expectedPin = member.pin || localPins[member.id];
+      if (expectedPin && expectedPin !== pin) {
+        return showToast('暗号不正确，请确认是不是自己的账号哦');
+      }
+      setPinLocal(member.id, pin);
+      saveLocal('yjl_member_id', member.id);
+      showToast(`欢迎回来，${member.nickname}！`);
+      renderAll();
+    });
+
+    document.getElementById('btnCreateMember').addEventListener('click', async () => {
+      const groupCode = document.getElementById('regGroupCode').value.trim();
+      const nickname = document.getElementById('regNickname').value.trim();
+      const pin = document.getElementById('regPin').value.trim();
+      if (groupCode !== GROUP_ID) return showToast('小组暗号不正确（应为 yuejunlan-art-club）');
+      if (!nickname) return showToast('请填写你的昵称');
+      if (!pin) return showToast('请设置个人密码，防止别人误改你的资料');
+
+      const newId = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+      if (state.demoMode) {
+        state.profiles.push({ id: newId, nickname, avatar_url: state.regAvatar, pin });
+        setPinLocal(newId, pin);
+        saveLocal('yjl_member_id', newId);
+        showToast('创建成功（离线演示）');
+        renderAll();
+        return;
+      }
+
+      try {
+        const { data, error } = await sb.from('profiles').insert([{
+          id: newId,
+          group_id: GROUP_ID,
+          name: nickname,
+          avatar: state.regAvatar
+        }]).select();
+        if (error) throw error;
+        const created = (data && data[0]) ? normalizeProfile(data[0]) : { id: newId, nickname, avatar_url: state.regAvatar };
+        setPinLocal(created.id, pin);
+        saveLocal('yjl_member_id', created.id);
+        showToast('🎉 加入画室成功！');
+        await fetchCloudData();
+      } catch (err) {
+        showToast('创建失败：' + err.message);
+      }
+    });
+
+    document.querySelectorAll('.mood-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.selectedMood = btn.dataset.mood;
+      });
+    });
+
+    document.getElementById('btnSubmitCheckin').addEventListener('click', async () => {
+      const note = document.getElementById('checkinNote').value.trim();
+      const today = getTodayStr();
+      const already = state.checkins.some(c => String(c.profile_id) === String(state.currentMemberId) && c.checkin_date === today);
+      if (already) return showToast('今天已经打过卡啦！');
+
+      const now = new Date();
+      const timeText = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const checkinId = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+      const payload = {
+        id: checkinId,
+        group_id: GROUP_ID,
+        user_id: state.currentMemberId,
+        day: today,
+        time: timeText,
+        mood: state.selectedMood,
+        note
+      };
+
+      if (state.demoMode) {
+        state.checkins.unshift({
+          id: 'demo_c_' + Date.now(),
+          profile_id: state.currentMemberId,
+          checkin_date: today,
+          time_text: timeText,
+          mood: state.selectedMood,
+          note,
+          created_at: now.toISOString()
+        });
+        if (window.confetti) window.confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+        showToast('✨ 打卡成功！');
+        renderMainViews();
+        return;
+      }
+
+      try {
+        const { error } = await sb.from('checkins').insert([payload]);
+        if (error) throw error;
+        if (window.confetti) window.confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+        showToast('✨ 打卡成功，已同步到云端！');
+        document.getElementById('checkinNote').value = '';
+        await fetchCloudData();
+      } catch (err) {
+        showToast('打卡失败：' + err.message);
+      }
+    });
+
+    document.getElementById('avatarFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160;
+          canvas.height = 160;
+          const ctx = canvas.getContext('2d');
+          const size = Math.min(img.width, img.height);
+          const sx = (img.width - size) / 2;
+          const sy = (img.height - size) / 2;
+          ctx.drawImage(img, sx, sy, size, size, 0, 0, 160, 160);
+          state.editAvatar = canvas.toDataURL('image/jpeg', 0.8);
+          const prev = document.getElementById('editAvatarPreview');
+          prev.src = state.editAvatar;
+          prev.dataset.dirty = '1';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('btnSaveProfile').addEventListener('click', async () => {
+      const nickname = document.getElementById('editNicknameInput').value.trim();
+      if (!nickname) return showToast('昵称不能为空');
+
+      if (state.demoMode) {
+        const me = state.profiles.find(p => String(p.id) === String(state.currentMemberId));
+        if (me) { me.nickname = nickname; me.avatar_url = state.editAvatar; }
+        delete document.getElementById('editAvatarPreview').dataset.dirty;
+        showToast('资料已保存（离线演示）');
+        renderMainViews();
+        return;
+      }
+
+      try {
+        const { error } = await sb.from('profiles')
+          .update({ name: nickname, avatar: state.editAvatar })
+          .eq('id', state.currentMemberId);
+        if (error) throw error;
+        delete document.getElementById('editAvatarPreview').dataset.dirty;
+        showToast('💖 资料已同步到所有成员设备！');
+        await fetchCloudData();
+      } catch (err) {
+        showToast('保存失败：' + err.message);
+      }
+    });
+
+    document.getElementById('btnSwitchAccount').addEventListener('click', () => {
+      saveLocal('yjl_member_id', '');
+      state.currentMemberId = null;
+      renderAll();
+    });
+
+    document.getElementById('btnGoProfile').addEventListener('click', () => switchTab('profile'));
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btnRefresh').addEventListener('click', fetchCloudData);
+    document.getElementById('btnDiagnostics').addEventListener('click', () => document.getElementById('diagModal').classList.remove('hidden'));
+    document.getElementById('btnCloseDiag').addEventListener('click', () => document.getElementById('diagModal').classList.add('hidden'));
+    document.getElementById('btnRunDiag').addEventListener('click', () => { state.demoMode = false; fetchCloudData(); });
+    document.getElementById('btnEnableDemo').addEventListener('click', () => {
+      state.demoMode = true;
+      document.getElementById('diagModal').classList.add('hidden');
+      document.getElementById('bannerAlert').classList.add('hidden');
+      fetchCloudData();
+    });
+    document.getElementById('btnCloseBanner').addEventListener('click', () => document.getElementById('bannerAlert').classList.add('hidden'));
+
+    // 启动初始化
+    renderAvatarPickers();
+    fetchCloudData();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
