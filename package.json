@@ -1,6 +1,11 @@
 {
-  "name": "yuejunlan-art-club",
+  "name": "moon-art-club",
   "version": "1.0.0",
+  "description": "此心昭昭 - 10人可爱风打卡与心情日记安卓应用",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
   "dependencies": {
     "@capacitor/core": "^6.1.2"
   },

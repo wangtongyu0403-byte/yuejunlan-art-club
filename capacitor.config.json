@@ -1,6 +1,6 @@
 {
-  "appId": "com.yuejunlan.artclub",
-  "appName": "岳君兰今天画稿了吗",
+  "appId": "com.moon.artclub",
+  "appName": "此心昭昭",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
